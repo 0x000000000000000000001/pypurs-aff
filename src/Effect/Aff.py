@@ -381,8 +381,8 @@ def _make_fiber(util, supervisor, aff):
                     try:
                         loop = asyncio.get_running_loop()
 
-                        def _check_rethrow(_err=err_val, _rethrow=rethrow):
-                            if _rethrow:
+                        def _check_rethrow(_err=err_val):
+                            if rethrow:  # noqa: B023
                                 _schedule_throw(_err)
 
                         loop.call_soon(_check_rethrow)
