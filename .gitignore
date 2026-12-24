@@ -12,3 +12,8 @@ bower_components
 node_modules
 package-lock.json
 *.lock
+output/
+.spago/
+__pycache__/
+.pytest_cache/
+.venv/
