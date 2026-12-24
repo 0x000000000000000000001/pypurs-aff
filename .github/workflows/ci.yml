@@ -37,7 +37,7 @@ jobs:
         run: |
           py_files=$(find src test -type f -name '*.py' 2>/dev/null || true)
           if [ -n "$py_files" ]; then
-            ruff check $py_files
+            ruff check --select E4,E7,E9,F $py_files
             python3 -m py_compile $py_files
           fi
 
