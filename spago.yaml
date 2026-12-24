@@ -26,24 +26,46 @@ package:
       - minibench
       - partial
       - st
+
 workspace:
   packageSet:
     registry: 77.10.1
   extraPackages:
+    argonaut-core:
+      git: "https://github.com/0x000000000000000000001/pypurs-argonaut-core.git"
+      ref: "main"
+    arraybuffer-types:
+      git: "https://github.com/0x000000000000000000001/pypurs-arraybuffer-types.git"
+      ref: "main"
     arrays:
       git: "https://github.com/0x000000000000000000001/pypurs-arrays.git"
       ref: "main"
     assert:
       git: "https://github.com/0x000000000000000000001/pypurs-assert.git"
       ref: "main"
+    avar:
+      git: "https://github.com/0x000000000000000000001/pypurs-avar.git"
+      ref: "main"
+    catenable-lists:
+      git: "https://github.com/0x000000000000000000001/pypurs-catenable-lists.git"
+      ref: "main"
     console:
       git: "https://github.com/0x000000000000000000001/pypurs-console.git"
+      ref: "main"
+    control:
+      git: "https://github.com/0x000000000000000000001/pypurs-control.git"
       ref: "main"
     datetime:
       git: "https://github.com/0x000000000000000000001/pypurs-datetime.git"
       ref: "main"
+    debug:
+      git: "https://github.com/0x000000000000000000001/pypurs-debug.git"
+      ref: "main"
     effect:
       git: "https://github.com/0x000000000000000000001/pypurs-effect.git"
+      ref: "main"
+    enums:
+      git: "https://github.com/0x000000000000000000001/pypurs-enums.git"
       ref: "main"
     exceptions:
       git: "https://github.com/0x000000000000000000001/pypurs-exceptions.git"
@@ -51,8 +73,83 @@ workspace:
     foldable-traversable:
       git: "https://github.com/0x000000000000000000001/pypurs-foldable-traversable.git"
       ref: "main"
+    foreign:
+      git: "https://github.com/0x000000000000000000001/pypurs-foreign.git"
+      ref: "main"
+    foreign-object:
+      git: "https://github.com/0x000000000000000000001/pypurs-foreign-object.git"
+      ref: "main"
+    free:
+      git: "https://github.com/0x000000000000000000001/pypurs-free.git"
+      ref: "main"
     functions:
       git: "https://github.com/0x000000000000000000001/pypurs-functions.git"
+      ref: "main"
+    integers:
+      git: "https://github.com/0x000000000000000000001/pypurs-integers.git"
+      ref: "main"
+    js-bigints:
+      git: "https://github.com/0x000000000000000000001/pypurs-js-bigints.git"
+      ref: "main"
+    js-date:
+      git: "https://github.com/0x000000000000000000001/pypurs-js-date.git"
+      ref: "main"
+    js-promise:
+      git: "https://github.com/0x000000000000000000001/pypurs-js-promise.git"
+      ref: "main"
+    js-promise-aff:
+      git: "https://github.com/0x000000000000000000001/pypurs-js-promise-aff.git"
+      ref: "main"
+    js-uri:
+      git: "https://github.com/0x000000000000000000001/pypurs-js-uri.git"
+      ref: "main"
+    lazy:
+      git: "https://github.com/0x000000000000000000001/pypurs-lazy.git"
+      ref: "main"
+    math:
+      git: "https://github.com/0x000000000000000000001/pypurs-math.git"
+      ref: "main"
+    node-buffer:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-buffer.git"
+      ref: "main"
+    node-child-process:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-child-process.git"
+      ref: "main"
+    node-event-emitter:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-event-emitter.git"
+      ref: "main"
+    node-fs:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-fs.git"
+      ref: "main"
+    node-http:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-http.git"
+      ref: "main"
+    node-net:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-net.git"
+      ref: "main"
+    node-os:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-os.git"
+      ref: "main"
+    node-path:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-path.git"
+      ref: "main"
+    node-process:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-process.git"
+      ref: "main"
+    node-streams:
+      git: "https://github.com/0x000000000000000000001/pypurs-node-streams.git"
+      ref: "main"
+    now:
+      git: "https://github.com/0x000000000000000000001/pypurs-now.git"
+      ref: "main"
+    nullable:
+      git: "https://github.com/0x000000000000000000001/pypurs-nullable.git"
+      ref: "main"
+    numbers:
+      git: "https://github.com/0x000000000000000000001/pypurs-numbers.git"
+      ref: "main"
+    ordered-collections:
+      git: "https://github.com/0x000000000000000000001/pypurs-ordered-collections.git"
       ref: "main"
     partial:
       git: "https://github.com/0x000000000000000000001/pypurs-partial.git"
@@ -60,12 +157,48 @@ workspace:
     prelude:
       git: "https://github.com/0x000000000000000000001/pypurs-prelude.git"
       ref: "main"
+    quickcheck:
+      git: "https://github.com/0x000000000000000000001/pypurs-quickcheck.git"
+      ref: "main"
+    random:
+      git: "https://github.com/0x000000000000000000001/pypurs-random.git"
+      ref: "main"
+    record:
+      git: "https://github.com/0x000000000000000000001/pypurs-record.git"
+      ref: "main"
     refs:
       git: "https://github.com/0x000000000000000000001/pypurs-refs.git"
+      ref: "main"
+    run:
+      git: "https://github.com/0x000000000000000000001/pypurs-run.git"
+      ref: "main"
+    simple-json:
+      git: "https://github.com/0x000000000000000000001/pypurs-simple-json.git"
+      ref: "main"
+    spec:
+      git: "https://github.com/0x000000000000000000001/pypurs-spec.git"
       ref: "main"
     st:
       git: "https://github.com/0x000000000000000000001/pypurs-st.git"
       ref: "main"
+    strings:
+      git: "https://github.com/0x000000000000000000001/pypurs-strings.git"
+      ref: "main"
+    strings-extra:
+      git: "https://github.com/0x000000000000000000001/pypurs-strings-extra.git"
+      ref: "main"
+    unfoldable:
+      git: "https://github.com/0x000000000000000000001/pypurs-unfoldable.git"
+      ref: "main"
     unsafe-coerce:
       git: "https://github.com/0x000000000000000000001/pypurs-unsafe-coerce.git"
+      ref: "main"
+    uuid:
+      git: "https://github.com/0x000000000000000000001/pypurs-uuid.git"
+      ref: "main"
+    variant:
+      git: "https://github.com/0x000000000000000000001/pypurs-variant.git"
+      ref: "main"
+    yoga-json:
+      git: "https://github.com/0x000000000000000000001/pypurs-yoga-json.git"
       ref: "main"

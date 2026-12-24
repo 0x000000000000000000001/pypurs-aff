@@ -2,63 +2,88 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
     steps:
-      - uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Set up PureScript toolchain
-        uses: purescript-contrib/setup-purescript@main
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
         with:
-          purescript: "unstable"
-          purs-tidy: "latest"
+          python-version: ${{ matrix.python }}
 
-      - name: Cache PureScript dependencies
-        uses: actions/cache@v2
-        with:
-          key: ${{ runner.os }}-spago-${{ hashFiles('**/*.dhall') }}
-          path: |
-            .spago
-            output
+      - name: Install ruff and pytest
+        run: python3 -m pip install --quiet ruff pytest
 
-      - name: Set up Node toolchain
-        uses: actions/setup-node@v2
-        with:
-          node-version: "14.x"
-
-      - name: Cache NPM dependencies
-        uses: actions/cache@v2
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-
-      - name: Install NPM dependencies
-        run: npm install
-
-      - name: Build the project
-        run: npm run build
-
-      - name: Run tests
-        run: npm run test
-
-      - name: Check formatting
-        run: purs-tidy check src test
-
-      - name: Verify Bower & Pulp
+      - name: Lint and syntax-check Python FFI files
         run: |
-          npm install bower pulp@16.0.0-0
-          npx bower install
-          npx pulp build -- --censor-lib --strict
-          npx pulp test
+          py_files=$(find src test -type f -name '*.py' 2>/dev/null || true)
+          if [ -n "$py_files" ]; then
+            ruff check $py_files
+            python3 -m py_compile $py_files
+          fi
+
+      - name: Run direct Python FFI unit tests
+        run: |
+          if [ -f test/ffi.py ]; then
+            pytest -q test/ffi.py
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache Spago packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/spago-nodejs
+            ~/.cache/spago
+          key: spago-${{ runner.os }}-${{ hashFiles('spago.yaml') }}
+          restore-keys: |
+            spago-${{ runner.os }}-
+
+      - name: Install Spago and pypurs
+        run: |
+          npm install -g spago@1.0.4
+          curl -fsSL https://raw.githubusercontent.com/0x000000000000000000001/pypurs/main/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch PureScript dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/purs-shim"
+          printf '#!/bin/sh\necho 0.15.16\n' > "$RUNNER_TEMP/purs-shim/purs"
+          chmod +x "$RUNNER_TEMP/purs-shim/purs"
+          PATH="$RUNNER_TEMP/purs-shim:$PATH" spago fetch
+
+      - name: Compile PureScript test suite
+        run: pypurs --spago-test --main Test.Main --output output --bundle
+
+      - name: Run test suite (modular and bundle)
+        run: |
+          for entry in output/Test.Main/main.py output/Test.Main/main.bundle.py; do
+            echo "::group::python3 $entry"
+            out=$(python3 "$entry")
+            printf '%s\n' "$out"
+            echo "::endgroup::"
+            grep -qF "[OK] regression/kill-empty-supervisor" <<< "$out"
+          done
